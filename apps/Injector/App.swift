@@ -74,6 +74,7 @@ struct InjectorHome: View {
             if servers.isEmpty { empty } else {
                 ScrollView { LazyVStack(spacing: 8) { ForEach(servers) { row($0) } } }
             }
+            Tools(tunnel: tunnel)
             Choices(tunnel: tunnel, sharing: $sharing)
             Button(tunnel.state == .connected ? "Disconnect" : tunnel.state == .connecting ? "Cancel" : "Connect") { tunnel.isOn ? tunnel.disconnect() : connect() }
                 .buttonStyle(MainButton(filled: !tunnel.isOn)).disabled(servers.isEmpty).opacity(servers.isEmpty ? 0.4 : 1).keyboardShortcut(.defaultAction)
@@ -108,7 +109,7 @@ struct InjectorHome: View {
                 if s.file != nil { FileDetails(server: s, done: done) } else { ServerEditor(server: s, isNew: !servers.contains { $0.id == s.id }, done: done) }
             }.environment(\.look, look)
         }
-        .modifier(Shell(tunnel: tunnel, look: look, width: 420, height: 760))
+        .modifier(Shell(tunnel: tunnel, look: look, width: 420, height: 810))
         .preferredColorScheme(.dark)
         #if SNAP
         .onAppear {
